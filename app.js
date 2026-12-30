@@ -159,7 +159,7 @@
   (function () {
     var views = { home: document.getElementById("view-hub"), tre2: document.getElementById("view-home"), tre1: document.getElementById("view-tre1"), aula: document.getElementById("view-aula"), carta: document.getElementById("view-carta"), carta3: document.getElementById("view-carta3"), wireds: document.getElementById("view-wireds"), retificacao: document.getElementById("view-retificacao"), retificacao1: document.getElementById("view-retificacao"), aplicacao: document.getElementById("view-aplicacao"), tre3: document.getElementById("view-tre3"), aplicacao3: document.getElementById("view-aplicacao3"), retificacao3: document.getElementById("view-retificacao3"), grad: document.getElementById("view-grad"), aplicacaog: document.getElementById("view-aplicacaog"), retificacaog: document.getElementById("view-retificacaog"), cartag: document.getElementById("view-cartag") };
     var TITLES = { home: "Central dos Treinadores", tre2: "Central dos TRE.2", tre1: "Central dos TRE.1", aula: "Iniciar aula · Central dos TRE.1", carta: "Carta de Orientação · Central dos TRE.2", carta3: "Carta de Orientação · Central dos TRE.3", wireds: "Apostila de Capacitação de Wireds · Central dos TRE.2", retificacao: "Solicitar retificação · Central dos TRE.2", retificacao1: "Solicitar retificação · Central dos TRE.1", aplicacao: "Iniciar aplicação · Central dos TRE.2", tre3: "Central dos TRE.3", aplicacao3: "Iniciar aplicação · Central dos TRE.3", retificacao3: "Solicitar retificação · Central dos TRE.3", grad: "Central dos Graduadores", aplicacaog: "Iniciar postagem · Central dos Graduadores", retificacaog: "Solicitar retificação · Central dos Graduadores", cartag: "Carta de Orientação · Central dos Graduadores" };
-    var SO2 = ["tre2", "carta", "wireds", "aplicacao", "retificacao"], SO3 = ["tre3", "aplicacao3", "retificacao3", "carta3"], SO4 = ["grad", "aplicacaog", "retificacaog", "cartag"];
+    var SO1 = ["tre1", "aula", "retificacao1"], SO2 = ["tre2", "carta", "wireds", "aplicacao", "retificacao"], SO3 = ["tre3", "aplicacao3", "retificacao3", "carta3"], SO4 = ["grad", "aplicacaog", "retificacaog", "cartag"];
     /* qual central o cabeçalho e a retificação representam; a retificação tem um endereço por central: retificacao1 (TRE.1) e retificacao (TRE.2) */
     function central(name) {
       if (SO4.indexOf(name) > -1 || (name === "carta" && window.TRE_CENTRAL === 4)) window.TRE_CENTRAL = 4; else if (SO3.indexOf(name) > -1 || (name === "carta" && window.TRE_CENTRAL === 3)) window.TRE_CENTRAL = 3; else if (name === "tre1" || name === "aula" || name === "retificacao1") window.TRE_CENTRAL = 1; else if (SO2.indexOf(name) > -1) window.TRE_CENTRAL = 2;
@@ -186,7 +186,7 @@
       from.classList.toggle("rev", rev); from.classList.add("is-out");
       setTimeout(swap, 260);
     }
-    function target() { var n = location.hash.slice(1); return views[n] && n !== "home" && (SO2.indexOf(n) < 0 || window.TRE_NIVEL === 2) && (SO3.indexOf(n) < 0 || window.TRE_N3 === true) && (SO4.indexOf(n) < 0 || window.TRE_N4 === true) ? n : "home"; }
+    function target() { var n = location.hash.slice(1); return views[n] && n !== "home" && (SO1.indexOf(n) < 0 || window.TRE_N1 === true) && (SO2.indexOf(n) < 0 || window.TRE_NIVEL === 2) && (SO3.indexOf(n) < 0 || window.TRE_N3 === true) && (SO4.indexOf(n) < 0 || window.TRE_N4 === true) ? n : "home"; }
     document.addEventListener("tre-nivel", function () { route(); });
     function route() { show(target()); }
     /* páginas abertas dentro do site: sem nenhuma anterior, "Voltar" vai para a central, e não para fora */
@@ -959,19 +959,32 @@
         document.getElementById("hub-msg3").textContent = n3 ? "Aplicações, retificações, documentos e ranking." : /Disponível apenas/.test(msg) ? "Disponível apenas para TRE.3 ou superior." : msg;
         document.dispatchEvent(new Event("tre-nivel"));
       }
+      /* TRE.1: só para quem está logado no fórum */
+      var b1 = document.querySelector('[data-open="tre1"]'), c1 = b1.closest(".cc"), p1 = c1.querySelector("p"), txt1 = p1.textContent;
+      var av = document.createElement("div"), ccs = c1.parentNode;
+      av.className = "aviso"; av.setAttribute("role", "alert"); av.hidden = true; ccs.parentNode.insertBefore(av, ccs);
+      function aviso(t, x) { av.hidden = !t; av.innerHTML = t ? "<b>" + t + "</b><span>" + x + "</span>" : ""; }
+      function tre1(ok, msg) {
+        window.TRE_N1 = ok; c1.classList.toggle("travada", !ok); c1.querySelector(".cc-st").textContent = ok ? "Liberada" : "Bloqueada";
+        b1.disabled = !ok; b1.textContent = ok ? "Acessar TRE.1" : "Bloqueada"; p1.textContent = ok ? txt1 : msg || "Verificando o seu acesso…";
+        document.dispatchEvent(new Event("tre-nivel"));
+      }
+      tre1(false);
       function verificar() {
-        var n = nickEl.textContent.trim(); if (!n || n === "Visitante" || n === visto) return;
-        visto = n; clearTimeout(espera);
+        var n = nickEl.textContent.trim(); if (!n || n === "Visitante" || n === "Anonymous" || n === "Convidado" || n === visto) return;
+        visto = n; clearTimeout(espera); aviso(); tre1(false);
         TRE_NET.access(n).then(function (a) {
-          document.getElementById("user-cargo").textContent = a.cargo;
+          document.getElementById("user-cargo").textContent = a.cargo; aviso(); tre1(true);
           liberar(a.rank >= 2 ? 2 : 1, a.cargo, a.rank >= 2 ? "Aplicações, documentos, escala e ranking." : "Disponível apenas para TRE.2 ou superior.", false, a.rank >= 3, a.rank >= 4);
         }).catch(function (e) {
           var fora = e.message.indexOf("não encontrado") > -1;
+          if (fora) { aviso("Sem permissão de acesso", "Você não tem permissão para acessar a central. Aguarde a atualização do Ministério."); tre1(false, "Aguarde a atualização do Ministério."); }
+          else { aviso("Não foi possível verificar o acesso", "A listagem de membros não respondeu. Tente verificar novamente."); tre1(false, "Acesso ainda não verificado."); }
           liberar(1, fora ? "Fora da listagem" : "Cargo não verificado", fora ? "Disponível apenas para TRE.2 ou superior." : "Não foi possível consultar a listagem de membros.", !fora);
         });
       }
       retry.addEventListener("click", function () { visto = ""; retry.hidden = true; document.getElementById("hub-cargo").textContent = "Verificando cargo…"; verificar(); });
-      espera = setTimeout(function () { liberar(1, "Sem login", "Faça login no fórum para verificar o seu cargo."); }, 8000);
+      espera = setTimeout(function () { aviso("Você não está logado", "Faça login no fórum para acessar a central."); tre1(false, "Faça login no fórum para acessar."); liberar(1, "Sem login", "Faça login no fórum para verificar o seu cargo."); }, 8000);
       if (window.MutationObserver) new MutationObserver(verificar).observe(nickEl, { childList: true, characterData: true, subtree: true });
       verificar();
       /* retificação mostra as planilhas da central atual */
