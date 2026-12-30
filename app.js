@@ -205,19 +205,19 @@
     var C = {
       /* lista de acessos dos Treinadores: planilha pública, colunas A (cargo) e B (nick) da aba acessosGid */
       acessos: "1h3NkZEERfH5e5_Y3YMzV9qFVPgntxMn96XubDggX6Xo", acessosGid: "388282453",
-      tre2: { url: "https://script.google.com/macros/s/AKfycbyLO9ys8Xg1rMGf7BUm4Cjbr87Zo1KKuY1O8NXJMul3g5uMeAzrd2HZ871anHmiCm7t4g/exec", sheet: "1IDigSRu1_V9YB0LcL__irvQURoDa0LM1XCyEvCWcKqA" },
-      tre1: { url: "https://script.google.com/macros/s/AKfycbxhhtB4r6ec-TeN4BFy80kAh2jqGT-FvZi0bN2iHLiXoxFt1A9akpE9Crf-4q2aMKKN8A/exec", sheet: "170_29UlNLgWjdQ9ptCjL6HCPHjjqvVtGNuFq-YOjzmg" },
-      rect: { url: "https://script.google.com/macros/s/AKfycbx_WLE0LbnW4cXZ2XTF3LTbJjp1n7c3C17h1jOGfI0IXIMe7FZYMDggmb1jbU_k8qIe/exec", sheet: "1BUGHgvvsPvwdQnotXHQBuvOzkVZRV5e-E75kqVcHzCA" },
+      tre2: { url: "https://script.google.com/macros/s/AKfycbziQNhUJJbr7QeWUnHivzpe7_0g_gR5KDttPkCpX_-Mw2VljXVD3xBBhMmLwQ2RoKju7A/exec", sheet: "1IDigSRu1_V9YB0LcL__irvQURoDa0LM1XCyEvCWcKqA" },
+      tre1: { url: "https://script.google.com/macros/s/AKfycbyjnvClhfRI1rtW95o4E-_NyfyMaDPnR1UKh0nP-2TzbalUYZXuKX-9H9Q0Ue4hIB4qHw/exec", sheet: "170_29UlNLgWjdQ9ptCjL6HCPHjjqvVtGNuFq-YOjzmg" },
+      rect: { url: "https://script.google.com/macros/s/AKfycbxQmUDkHBDlvicqOjpxp5Sy7uXkNUXqkWW9ehRt6Gu44F-nI9Hz1Nz3Cs6NyHURAzMm/exec", sheet: "1BUGHgvvsPvwdQnotXHQBuvOzkVZRV5e-E75kqVcHzCA" },
       /* TRE.3: aplicações usam o Apps Script já implantado na planilha (grava na aba gid 815896811). Retificações vão para o mesmo script e planilha do TRE.2 (rect). */
-      tre3: { url: "https://script.google.com/macros/s/AKfycbwasb3fN6d1BtmyWsa6MjXAjsOb18rrKgWF2LDSzdtNkqA0ahSWHuaeaUEHu_aAniXbww/exec", sheet: "1HCZ9CdC72BvbxScLkVfhSrQTw6QFJ766-cKSJJycHK8", gid: "815896811" },
+      tre3: { url: "https://script.google.com/macros/s/AKfycbxLTxF0x9Eqs7rLZUZHyKT1dbyXxNmisYrhG2Ut7HAyvc4uZnk0wf-IoGSQU9T-CgTl4A/exec", sheet: "1HCZ9CdC72BvbxScLkVfhSrQTw6QFJ766-cKSJJycHK8", gid: "815896811" },
       /* doação de aulas do TRE.1 (Doacao.gs, no mesmo Apps Script da postagem). Passa a valer quando publicarem a nova versão */
-      doa: { url: "https://script.google.com/macros/s/AKfycbxhhtB4r6ec-TeN4BFy80kAh2jqGT-FvZi0bN2iHLiXoxFt1A9akpE9Crf-4q2aMKKN8A/exec" },
+      doa: { url: "https://script.google.com/macros/s/AKfycbyjnvClhfRI1rtW95o4E-_NyfyMaDPnR1UKh0nP-2TzbalUYZXuKX-9H9Q0Ue4hIB4qHw/exec" },
       /* capacitação Básica: Central.gs na planilha "[TRE] Relatório de Capacitação" */
-      cap: { url: "https://script.google.com/macros/s/AKfycbx-idd0LcIs4DfZ1rhK24cuACD9j-ZarutY2HtH_Xv7b4wtqF7QTaDiVaFyoAYbOSAO/exec" },
-      rect3: { url: "https://script.google.com/macros/s/AKfycbx_WLE0LbnW4cXZ2XTF3LTbJjp1n7c3C17h1jOGfI0IXIMe7FZYMDggmb1jbU_k8qIe/exec", sheet: "1BUGHgvvsPvwdQnotXHQBuvOzkVZRV5e-E75kqVcHzCA" },
+      cap: { url: "https://script.google.com/macros/s/AKfycbzyczmOlpQHrElAYR_7nzq7Oh9HljppiC0SP4lAOegKvmh2-n9xYi5iRIZR-xb-81Nd/exec" },
+      rect3: { url: "https://script.google.com/macros/s/AKfycbxQmUDkHBDlvicqOjpxp5Sy7uXkNUXqkWW9ehRt6Gu44F-nI9Hz1Nz3Cs6NyHURAzMm/exec", sheet: "1BUGHgvvsPvwdQnotXHQBuvOzkVZRV5e-E75kqVcHzCA" },
       /* Graduadores: mesmos Apps Scripts e planilhas do h397 */
-      grad: { url: "https://script.google.com/macros/s/AKfycbyKuK5U2ShzM41rNUPwnUD36Mmuh5VBkWDVQM_zCTsA9nlgJ5QwS2GZFhsjmPe0l2nHsA/exec", sheet: "1EA28MkHIZ7hpszrdTxRhUIZYvtTSbdY9VDSp01pys_g" },
-      rectg: { url: "https://script.google.com/macros/s/AKfycbx_WLE0LbnW4cXZ2XTF3LTbJjp1n7c3C17h1jOGfI0IXIMe7FZYMDggmb1jbU_k8qIe/exec", sheet: "1BUGHgvvsPvwdQnotXHQBuvOzkVZRV5e-E75kqVcHzCA" }
+      grad: { url: "https://script.google.com/macros/s/AKfycbz3Z5i-B9pP3N4ZFeoTfrQDabgWCJmSa1leyx9sEnFlacTtU3Sev6Gba1hvdQgQiPZx3g/exec", sheet: "1EA28MkHIZ7hpszrdTxRhUIZYvtTSbdY9VDSp01pys_g" },
+      rectg: { url: "https://script.google.com/macros/s/AKfycbxQmUDkHBDlvicqOjpxp5Sy7uXkNUXqkWW9ehRt6Gu44F-nI9Hz1Nz3Cs6NyHURAzMm/exec", sheet: "1BUGHgvvsPvwdQnotXHQBuvOzkVZRV5e-E75kqVcHzCA" }
     };
     var recent = {}, accessCache = {};
     function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
