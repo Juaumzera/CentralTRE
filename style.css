@@ -860,3 +860,10 @@ html, body { overflow-x: clip; }
 .stack .dados { margin-top: 0; }
 .dados .rk6 { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
 @media (max-width: 720px) { .dados .rk6 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* cards liberados em gradientes de vermelho, do mais vivo (TRE.1) ao mais fechado (Graduadores) */
+.cc1 { background: linear-gradient(150deg, #c4323a, #74141c 55%, #2c090c); }
+.cc3:not(.travada) { background: linear-gradient(150deg, #8c1b23, #490b11 55%, #1f0608); }
+.cc4:not(.travada) { background: linear-gradient(150deg, #6f121a, #36080d 55%, #170406); }
+.cc1 .cc-ins, .cc3:not(.travada) .cc-ins, .cc4:not(.travada) .cc-ins { color: #fff; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); }
+.cc1 .eyebrow, .cc3:not(.travada) .eyebrow, .cc4:not(.travada) .eyebrow { color: #ffd0d1; }
